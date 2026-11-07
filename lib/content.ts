@@ -1,4 +1,4 @@
-export type Lens = "eng" | "pm" | "ba" | "po";
+export type Lens = "eng" | "ai" | "data" | "qa" | "pm" | "ba" | "po";
 
 export const LENSES: { id: Lens; label: string; short: string; pitch: string }[] = [
   {
@@ -7,6 +7,27 @@ export const LENSES: { id: Lens; label: string; short: string; pitch: string }[]
     short: "Engineer",
     pitch:
       "I've written code across the stack: React front ends, Node/PHP APIs, vision models in Python and embedded C on an Arduino. I test my work and only report numbers I've measured.",
+  },
+  {
+    id: "ai",
+    label: "AI / ML Engineer",
+    short: "AI/ML",
+    pitch:
+      "I've built computer vision systems in Python with MediaPipe and YOLO, including real-time pose tracking and food detection, and tuned them to run on an ordinary laptop.",
+  },
+  {
+    id: "data",
+    label: "Data Analyst",
+    short: "Data",
+    pitch:
+      "I've worked with SQL, Pandas, NumPy, R and Excel. In my projects I validate data before using it, so the reports built on it can be trusted.",
+  },
+  {
+    id: "qa",
+    label: "QA / Test Engineer",
+    short: "QA",
+    pitch:
+      "I test the edge cases on purpose: bad input, low-confidence frames, broken data. Every number on this site comes from tests I ran, and I note how I measured it.",
   },
   {
     id: "pm",
@@ -63,7 +84,7 @@ export const PROCESS: {
     title: "Frame",
     body: "Who has the problem, how often, and what it costs them. I try to write it in one sentence before starting.",
     artifacts: "Problem statement · stakeholder map · as-is process",
-    lens: ["pm", "ba"],
+    lens: ["pm", "ba", "data"],
   },
   {
     step: "02",
@@ -77,21 +98,21 @@ export const PROCESS: {
     title: "Build",
     body: "Small modules with clear interfaces, so the vision model, the API and the UI can each change without breaking the others.",
     artifacts: "Architecture sketch · working increments",
-    lens: ["eng", "po"],
+    lens: ["eng", "po", "ai"],
   },
   {
     step: "04",
     title: "Test",
-    body: "I test the edge cases: low-confidence frames, broken listings, servo drift. The numbers on my résumé come from these tests.",
+    body: "I test the edge cases: low-confidence frames, broken listings, servo drift. The numbers on my resume come from these tests.",
     artifacts: "Thresholds · exception paths · success-rate logs",
-    lens: ["eng", "ba"],
+    lens: ["eng", "ba", "qa", "ai", "data"],
   },
   {
     step: "05",
     title: "Explain",
     body: "I write up each project so someone else can understand it, whether that's a teammate, a recruiter or a judge at Technoxian.",
     artifacts: "Case studies · demos · READMEs",
-    lens: ["pm", "ba", "po", "eng"],
+    lens: ["eng", "ai", "data", "qa", "pm", "ba", "po"],
   },
 ];
 
@@ -166,6 +187,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lensNotes: {
       eng: "Staged workflow with explicit exception handling. Failures stay in one stage and get logged; they don't take down the whole run.",
+      ai: "Filtering uses keyword rules for now. The next step I've planned is scoring listings for relevance with an LLM.",
+      data: "Most of this is about data quality: every record is validated before it's stored, duplicates are removed, and the Excel report only uses clean rows.",
+      qa: "I ran the workflow on varied and malformed listings to hit every exception path, and tracked run results to measure the ~99% success rate.",
       pm: "I measured success by how much manual work it removed, not by how many features it had. It cut about 95% of the manual effort.",
       ba: "I mapped the current process, found the rule-based steps, designed the new process, and added data checks so the report can be trusted.",
       po: "Clear acceptance criteria per stage: a valid record is stored, an invalid one is logged, and a new opening triggers an email.",
@@ -223,6 +247,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lensNotes: {
       eng: "Two ML pipelines (MediaPipe pose and YOLO detection) behind a Node/Express API with a React/TS front end, each module swappable on its own.",
+      ai: "Two models in one product: MediaPipe for pose estimation and YOLO for food detection, with a 0.5 confidence threshold to drop noisy frames.",
+      data: "Food labels from YOLO are matched against a structured nutrition dataset. When there's no match, the user is told instead of being shown a guess.",
+      qa: "I checked rep counts against manual counts for all 11 exercises, and tested in poor lighting and with partial occlusion to tune the confidence threshold.",
       pm: "I chose a single 0–100 score because raw joint angles don't mean much to most users. One number is easier to act on mid-set.",
       ba: "The requirement was turned into measurable rules: confidence ≥ 0.5, angle ranges per exercise, and an explicit 'no match' state for missing nutrition data.",
       po: "Scoped as a backlog: rep counting → stage detection → form score → food detection → nutrition lookup. Each step is shippable and usable by itself.",
@@ -278,6 +305,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lensNotes: {
       eng: "Embedded C for controlling multiple servos in real time on an Arduino, which has very little memory and processing power.",
+      ai: "V1 is remote-operated. The planned next step is computer vision for fruit detection and ripeness, building on the YOLO work from my gym tracker.",
+      data: "The ~99% accuracy figure comes from many repeated positioning trials, not a single run.",
+      qa: "I ran repeated positioning trials for accuracy, reach tests up to 180 cm, and stability tests on uneven ground with the arm moving.",
       pm: "Keeping cost low was the main goal. Making it remote-operated first kept the parts cheap enough for small farms.",
       ba: "Stakeholder fit came before features: farmers need affordability and repairability more than they need autonomy on day one.",
       po: "Planned in two stages: get the mechanics and control working first, then add vision and autonomy later.",
@@ -297,31 +327,44 @@ export const EXPERIENCE = {
   ],
   lensNotes: {
     eng: "Full-stack exposure in a production codebase: React on the front, Node/PHP and SQL at the back.",
+    ai: "The front-end and API skills from here are what I used to build the React dashboard and Node/Express API for my AI gym tracker.",
+    data: "I worked with SQL on the back end and optimised database queries to improve page-load times.",
+    qa: "Refactoring shared components meant making sure changes didn't break the modules that depended on them.",
     pm: "I saw how UI consistency across modules shapes how users experience the product as a whole.",
     ba: "Performance work began with finding where the time went, in slow queries and duplicated components, before changing anything.",
     po: "Worked inside an existing team process, shipping changes that had to fit what was already there.",
   } as Record<Lens, string>,
 };
 
-export const SKILLS: { title: string; lens: Lens; items: string[] }[] = [
+export const SKILLS: { title: string; lens: Lens[]; items: string[] }[] = [
   {
     title: "Engineering",
-    lens: "eng",
+    lens: ["eng"],
     items: ["Python", "C++", "Java", "C", "React", "TypeScript", "Node.js", "PHP", "REST APIs", "OpenCV", "MediaPipe", "YOLO", "DSA", "OOP"],
   },
   {
+    title: "AI / ML",
+    lens: ["ai"],
+    items: ["Python", "Computer vision", "OpenCV", "MediaPipe", "YOLO / Ultralytics", "Pose estimation", "Object detection", "Confidence thresholds"],
+  },
+  {
+    title: "Testing & QA",
+    lens: ["qa"],
+    items: ["Edge-case testing", "Exception handling", "Data validation", "Accuracy measurement", "Threshold tuning", "Regression checks", "Git"],
+  },
+  {
     title: "Product",
-    lens: "pm",
+    lens: ["pm"],
     items: ["Problem framing", "MVP scoping", "Design Thinking", "User-centred trade-offs", "Success metrics", "Roadmapping"],
   },
   {
-    title: "Analysis & Data",
-    lens: "ba",
+    title: "Data & Analysis",
+    lens: ["data", "ba"],
     items: ["SQL", "R", "Pandas", "NumPy", "Excel reporting", "MySQL / NoSQL", "Process mapping", "Data validation"],
   },
   {
     title: "Delivery & Ops",
-    lens: "po",
+    lens: ["po"],
     items: ["Agile", "Backlog ordering", "Acceptance criteria", "DevOps", "UiPath / Automation Cloud", "AWS", "Linux", "Git"],
   },
 ];

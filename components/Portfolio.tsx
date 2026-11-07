@@ -16,13 +16,13 @@ import {
 } from "@/lib/content";
 
 const SECTION_LENSES: Record<string, Lens[]> = {
-  problem: ["pm", "ba"],
+  problem: ["pm", "ba", "data"],
   users: ["pm", "po", "ba"],
-  constraints: ["ba", "eng"],
-  approach: ["eng"],
-  diagram: ["eng", "ba"],
-  decisions: ["pm", "po", "eng"],
-  testing: ["eng", "ba"],
+  constraints: ["ba", "eng", "qa", "ai"],
+  approach: ["eng", "ai"],
+  diagram: ["eng", "ba", "ai", "data"],
+  decisions: ["pm", "po", "eng", "ai"],
+  testing: ["eng", "ba", "qa", "data", "ai"],
   next: ["pm", "po"],
 };
 
@@ -39,7 +39,7 @@ function LensSwitch({ lens, setLens, compact = false }: { lens: Lens; setLens: (
     <div
       role="radiogroup"
       aria-label="Read this portfolio as"
-      className={`grid grid-cols-2 gap-1 rounded-xl border border-line bg-card p-1 sm:inline-grid sm:grid-cols-4 ${compact ? "text-xs" : "text-sm"}`}
+      className={`flex flex-wrap gap-1 rounded-xl border border-line bg-card p-1 ${compact ? "text-xs" : "text-sm"}`}
     >
       {LENSES.map((l) => {
         const on = l.id === lens;
@@ -249,7 +249,7 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
 }
 
 export default function Portfolio() {
-  const [lens, choose] = useState<Lens>("pm");
+  const [lens, choose] = useState<Lens>("eng");
 
   const current = LENSES.find((l) => l.id === lens)!;
 
@@ -274,7 +274,7 @@ export default function Portfolio() {
             target="_blank"
             className="rounded-lg border border-line px-3.5 py-2 text-sm font-medium hover:border-accent hover:text-accent"
           >
-            Résumé ↓
+            Resume
           </a>
         </div>
       </header>
@@ -294,12 +294,13 @@ export default function Portfolio() {
                 projects: what the problem was, what I built, and how I tested it.
               </p>
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-                I&apos;m looking for software engineering, product and business analyst roles.
+                I&apos;m looking for roles in software engineering, AI/ML, data analysis, QA and testing,
+                product, and business analysis.
               </p>
             </div>
 
             <div className="reveal mt-10 rounded-2xl border border-line bg-card p-4 sm:p-6" style={{ animationDelay: "120ms" }}>
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-4">
                 <div>
                   <p className="text-sm font-medium">Which role are you hiring for?</p>
                   <p className="mt-0.5 text-xs text-muted">Pick one and the projects below will highlight the parts that matter for it.</p>
@@ -429,9 +430,9 @@ export default function Portfolio() {
             <h2 className="mt-3 max-w-3xl font-semibold tracking-tight text-3xl leading-tight">
               Tools and skills
             </h2>
-            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {SKILLS.map((g) => {
-                const on = g.lens === lens;
+                const on = g.lens.includes(lens);
                 return (
                   <div
                     key={g.title}
@@ -498,7 +499,7 @@ export default function Portfolio() {
                 GitHub ↗
               </a>
               <a href={PROFILE.resume} target="_blank" className="rounded-xl border border-line px-5 py-3 font-medium hover:border-accent">
-                Résumé (PDF) ↓
+                Resume
               </a>
             </div>
           </div>

@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "Nipun Kamineni | Portfolio",
   description:
-    "Nipun Kamineni, CSE (AI & Robotics) student at VIT Chennai. Projects in software, AI, automation and robotics.",
+    "Nipun Kamineni, CSE (AI & Robotics) student at VIT Chennai. Projects in software, AI, data, testing, automation and robotics.",
   openGraph: {
     title: "Nipun Kamineni | Portfolio",
     description: "Projects in software, AI, automation and robotics.",
