@@ -26,7 +26,6 @@ const SECTION_LENSES: Record<string, Lens[]> = {
   next: ["pm", "po"],
 };
 
-const lensShort = (l: Lens) => LENSES.find((x) => x.id === l)!.short;
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -81,11 +80,6 @@ function Block({
       />
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">{title}</h4>
-        {relevant && (
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
-            Relevant for {lensShort(lens)}
-          </span>
-        )}
       </div>
       {children}
     </section>
@@ -139,7 +133,7 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
         <div className="space-y-7">
           <div className="rounded-xl bg-accent-soft p-4 sm:p-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-              If you&apos;re hiring for {LENSES.find((l) => l.id === lens)!.label}
+              My experience for {LENSES.find((l) => l.id === lens)!.label} roles
             </p>
             <p className="mt-1.5 text-[15px] leading-relaxed">{cs.lensNotes[lens]}</p>
           </div>
@@ -294,16 +288,15 @@ export default function Portfolio() {
                 projects: what the problem was, what I built, and how I tested it.
               </p>
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-                I&apos;m looking for roles in software engineering, AI/ML, data analysis, QA and testing,
-                product, and business analysis.
+                I&apos;m currently looking for entry-level roles in tech.
               </p>
             </div>
 
             <div className="reveal mt-10 rounded-2xl border border-line bg-card p-4 sm:p-6" style={{ animationDelay: "120ms" }}>
               <div className="flex flex-col gap-4">
                 <div>
-                  <p className="text-sm font-medium">Which role are you hiring for?</p>
-                  <p className="mt-0.5 text-xs text-muted">Pick one and the projects below will highlight the parts that matter for it.</p>
+                  <p className="text-sm font-medium">Looking at a specific role?</p>
+                  <p className="mt-0.5 text-xs text-muted">Pick one to see which parts of my work are most relevant to it.</p>
                 </div>
                 <LensSwitch lens={lens} setLens={choose} />
               </div>
