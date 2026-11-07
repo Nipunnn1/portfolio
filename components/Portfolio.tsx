@@ -9,7 +9,6 @@ import {
   PROCESS,
   PROFILE,
   RECOGNITION,
-  SIDE_PROJECT,
   SKILLS,
   STATS,
   type CaseStudy,
@@ -84,7 +83,7 @@ function Block({
         <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">{title}</h4>
         {relevant && (
           <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
-            Key for {lensShort(lens)}s
+            Relevant for {lensShort(lens)}
           </span>
         )}
       </div>
@@ -101,16 +100,16 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
         {/* Left: summary */}
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="flex items-baseline gap-3">
-            <span className="font-serif text-5xl leading-none text-accent">{cs.index}</span>
+            <span className="font-mono text-sm text-accent">{cs.index}</span>
             <Eyebrow>{cs.kicker}</Eyebrow>
           </div>
-          <h3 className="mt-4 font-serif text-3xl leading-[1.05] sm:text-4xl">{cs.title}</h3>
+          <h3 className="mt-3 font-semibold tracking-tight text-2xl leading-tight sm:text-3xl">{cs.title}</h3>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{cs.oneLiner}</p>
 
           <dl className="mt-6 grid grid-cols-3 gap-2">
             {cs.results.map((r) => (
               <div key={r.label} className="rounded-xl border border-line bg-paper p-3">
-                <dt className="font-serif text-2xl leading-none sm:text-[28px]">{r.value}</dt>
+                <dt className="font-semibold tracking-tight text-xl leading-none">{r.value}</dt>
                 <dd className="mt-1.5 text-[11px] leading-snug text-muted">{r.label}</dd>
               </div>
             ))}
@@ -140,7 +139,7 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
         <div className="space-y-7">
           <div className="rounded-xl bg-accent-soft p-4 sm:p-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-              Through a {LENSES.find((l) => l.id === lens)!.label} lens
+              If you&apos;re hiring for {LENSES.find((l) => l.id === lens)!.label}
             </p>
             <p className="mt-1.5 text-[15px] leading-relaxed">{cs.lensNotes[lens]}</p>
           </div>
@@ -223,7 +222,7 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
                 </ul>
               </Block>
 
-              <Block id="next" title="What I'd ship next" lens={lens}>
+              <Block id="next" title="What I'd do next" lens={lens}>
                 <ul className="space-y-1.5">
                   {cs.next.map((t) => (
                     <li key={t} className="flex gap-2.5 text-[15px] leading-relaxed">
@@ -241,7 +240,7 @@ function Case({ cs, lens }: { cs: CaseStudy; lens: Lens }) {
             aria-expanded={open}
             className="w-full cursor-pointer rounded-xl border border-line py-3 text-sm font-medium hover:border-accent hover:text-accent"
           >
-            {open ? "Collapse case study ↑" : "Read the full case study: constraints, decisions, testing ↓"}
+            {open ? "Show less ↑" : "Show full details ↓"}
           </button>
         </div>
       </div>
@@ -260,11 +259,11 @@ export default function Portfolio() {
       <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink font-serif text-lg text-paper">N</span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-card font-mono text-xs text-accent">NK</span>
             <span className="hidden font-medium sm:inline">{PROFILE.displayName}</span>
           </a>
           <nav className="hidden items-center gap-6 text-sm text-muted md:flex">
-            <a href="#work" className="hover:text-ink">Case studies</a>
+            <a href="#work" className="hover:text-ink">Projects</a>
             <a href="#approach" className="hover:text-ink">Approach</a>
             <a href="#experience" className="hover:text-ink">Experience</a>
             <a href="#skills" className="hover:text-ink">Skills</a>
@@ -273,7 +272,7 @@ export default function Portfolio() {
           <a
             href={PROFILE.resume}
             target="_blank"
-            className="rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-paper hover:bg-accent"
+            className="rounded-lg border border-line px-3.5 py-2 text-sm font-medium hover:border-accent hover:text-accent"
           >
             Résumé ↓
           </a>
@@ -282,32 +281,32 @@ export default function Portfolio() {
 
       <main id="top">
         {/* Hero */}
-        <section className="grain border-b border-line">
+        <section className="border-b border-line">
           <div className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6 sm:pt-24">
             <div className="reveal">
-              <Eyebrow>
-                CSE (AI & Robotics) · VIT Chennai · Class of 2027 · Open to roles
-              </Eyebrow>
-              <h1 className="mt-6 max-w-5xl font-serif text-[44px] leading-[0.98] tracking-[-0.01em] sm:text-7xl md:text-[88px]">
-                I build things, then I <em className="text-accent">break them down</em> so anyone can follow.
+              <Eyebrow>CSE (AI & Robotics) · VIT Chennai · Class of 2027</Eyebrow>
+              <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
+                Hi, I&apos;m {PROFILE.displayName}.
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">
-                I&apos;m {PROFILE.displayName}. I&apos;ve built React interfaces, trained vision models,
-                automated workflows and programmed a robotic arm. I write each project up as a case
-                study: what was broken, who it affected, what I tried, what I traded away, and how I
-                proved it worked.
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+                I&apos;m a computer science student at VIT Chennai. I&apos;ve worked on React front
+                ends, computer vision, process automation and a robotic arm. Below are my main
+                projects: what the problem was, what I built, and how I tested it.
+              </p>
+              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+                I&apos;m looking for software engineering, product and business analyst roles.
               </p>
             </div>
 
-            <div className="reveal mt-12 rounded-2xl border border-line bg-paper/70 p-4 sm:p-6" style={{ animationDelay: "120ms" }}>
+            <div className="reveal mt-10 rounded-2xl border border-line bg-card p-4 sm:p-6" style={{ animationDelay: "120ms" }}>
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <p className="text-sm font-medium">Read this portfolio as a…</p>
-                  <p className="mt-0.5 text-xs text-muted">Each case study highlights what matters for the role you pick.</p>
+                  <p className="text-sm font-medium">Which role are you hiring for?</p>
+                  <p className="mt-0.5 text-xs text-muted">Pick one and the projects below will highlight the parts that matter for it.</p>
                 </div>
                 <LensSwitch lens={lens} setLens={choose} />
               </div>
-              <p key={lens} className="reveal mt-5 border-t border-line pt-5 font-serif text-2xl leading-snug sm:text-[28px]">
+              <p key={lens} className="reveal mt-5 border-t border-line pt-5 text-lg leading-relaxed">
                 <span className="text-accent">{current.label}:</span> {current.pitch}
               </p>
             </div>
@@ -315,7 +314,7 @@ export default function Portfolio() {
             <dl className="reveal mt-12 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4" style={{ animationDelay: "220ms" }}>
               {STATS.map((s) => (
                 <div key={s.label} className="border-l border-line pl-4">
-                  <dt className="font-serif text-5xl leading-none">{s.value}</dt>
+                  <dt className="font-semibold tracking-tight text-3xl leading-none">{s.value}</dt>
                   <dd className="mt-2 text-sm leading-snug text-muted">{s.label}</dd>
                 </div>
               ))}
@@ -329,12 +328,11 @@ export default function Portfolio() {
             <div className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-12">
               <div>
                 <Eyebrow>How I work</Eyebrow>
-                <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">The same five steps, whatever the problem.</h2>
+                <h2 className="mt-3 font-semibold tracking-tight text-3xl leading-tight">My process</h2>
               </div>
               <p className="self-end text-lg leading-relaxed text-muted">
-                Whether it&apos;s a vision model, an RPA workflow or a servo arm, I follow the same
-                loop. That&apos;s why I fit engineering, product and analyst roles: the job
-                title changes which step I spend the most time on, but I still run all five.
+                I go through roughly the same steps on every project, software or hardware.
+                Depending on the role, I&apos;d spend more time on some steps than others.
               </p>
             </div>
             <ol className="mt-12 grid gap-3 md:grid-cols-5">
@@ -346,7 +344,7 @@ export default function Portfolio() {
                     className={`flex flex-col rounded-xl border p-5 ${on ? "border-accent bg-accent-soft" : "border-line bg-card"}`}
                   >
                     <span className={`font-mono text-xs ${on ? "text-accent" : "text-muted"}`}>{p.step}</span>
-                    <h3 className="mt-3 font-serif text-3xl">{p.title}</h3>
+                    <h3 className="mt-3 font-semibold tracking-tight text-xl">{p.title}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.body}</p>
                     <p className="mt-4 border-t border-line pt-3 font-mono text-[10px] uppercase leading-relaxed tracking-wider text-muted">
                       {p.artifacts}
@@ -363,9 +361,9 @@ export default function Portfolio() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
-                <Eyebrow>Case studies</Eyebrow>
-                <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl">
-                  Three problems, three domains, one way of working.
+                <Eyebrow>Projects</Eyebrow>
+                <h2 className="mt-3 max-w-2xl font-semibold tracking-tight text-3xl leading-tight">
+                  What I&apos;ve built
                 </h2>
               </div>
               <div className="md:pb-1">
@@ -390,20 +388,6 @@ export default function Portfolio() {
                 <Case key={c.id} cs={c} lens={lens} />
               ))}
             </div>
-
-            <a
-              href={SIDE_PROJECT.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="group mt-6 flex flex-col gap-3 rounded-2xl border border-dashed border-line p-6 hover:border-accent sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <Eyebrow>Also built</Eyebrow>
-                <p className="mt-2 font-serif text-2xl">{SIDE_PROJECT.title}</p>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{SIDE_PROJECT.body}</p>
-              </div>
-              <span className="text-sm font-medium group-hover:text-accent">GitHub ↗</span>
-            </a>
           </div>
         </section>
 
@@ -412,11 +396,11 @@ export default function Portfolio() {
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-[1fr_2fr] md:gap-12">
             <div>
               <Eyebrow>Experience</Eyebrow>
-              <h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">Shipping in a real codebase.</h2>
+              <h2 className="mt-3 font-semibold tracking-tight text-3xl leading-tight">Internship</h2>
             </div>
             <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                <h3 className="font-serif text-3xl">{EXPERIENCE.company}</h3>
+                <h3 className="font-semibold tracking-tight text-2xl">{EXPERIENCE.company}</h3>
                 <p className="font-mono text-xs text-muted">{EXPERIENCE.dates}</p>
               </div>
               <p className="mt-1 text-muted">
@@ -431,7 +415,7 @@ export default function Portfolio() {
                 ))}
               </ul>
               <p className="mt-6 rounded-xl bg-accent-soft p-4 text-sm leading-relaxed">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{current.short} takeaway · </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">For {current.short} roles · </span>
                 {EXPERIENCE.lensNotes[lens]}
               </p>
             </div>
@@ -441,9 +425,9 @@ export default function Portfolio() {
         {/* Skills */}
         <section id="skills" className="scroll-mt-16 border-b border-line">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <Eyebrow>Toolbox</Eyebrow>
-            <h2 className="mt-3 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">
-              Grouped by the hat I&apos;m wearing.
+            <Eyebrow>Skills</Eyebrow>
+            <h2 className="mt-3 max-w-3xl font-semibold tracking-tight text-3xl leading-tight">
+              Tools and skills
             </h2>
             <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {SKILLS.map((g) => {
@@ -454,7 +438,7 @@ export default function Portfolio() {
                     className={`rounded-xl border p-5 ${on ? "border-accent bg-accent-soft" : "border-line bg-card"}`}
                   >
                     <div className="flex items-center justify-between">
-                      <h3 className="font-serif text-2xl">{g.title}</h3>
+                      <h3 className="font-semibold tracking-tight text-lg">{g.title}</h3>
                       {on && <span className="h-2 w-2 rounded-full bg-accent" />}
                     </div>
                     <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -472,7 +456,7 @@ export default function Portfolio() {
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               <div className="rounded-xl border border-line p-6">
                 <Eyebrow>Education</Eyebrow>
-                <p className="mt-3 font-serif text-2xl">{PROFILE.school}</p>
+                <p className="mt-3 font-semibold tracking-tight text-lg">{PROFILE.school}</p>
                 <p className="mt-1 text-sm text-muted">{PROFILE.degree}</p>
                 <p className="mt-4 flex gap-6 font-mono text-xs text-muted">
                   <span>{PROFILE.years}</span>
@@ -495,33 +479,31 @@ export default function Portfolio() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="scroll-mt-16 bg-ink text-paper">
-          <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">Contact</p>
-            <h2 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.02] sm:text-7xl">
-              Need someone who can build it <em className="text-accent">and</em> explain it?
-            </h2>
-            <p className="mt-6 max-w-xl text-lg opacity-70">
-              I&apos;m looking for engineering, product, business analyst and product owner roles.
-              The fastest way to reach me is email.
+        <section id="contact" className="scroll-mt-16 bg-paper-2">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Contact</p>
+            <h2 className="mt-3 font-semibold tracking-tight text-3xl leading-tight">Get in touch</h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+              If you have a role that fits, or want to talk about any of these projects, email is the
+              best way to reach me.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href={`mailto:${PROFILE.email}`} className="rounded-xl bg-accent px-5 py-3 font-medium text-paper hover:opacity-90">
                 {PROFILE.email}
               </a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="rounded-xl border border-paper/25 px-5 py-3 font-medium hover:border-paper">
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="rounded-xl border border-line px-5 py-3 font-medium hover:border-accent">
                 LinkedIn ↗
               </a>
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="rounded-xl border border-paper/25 px-5 py-3 font-medium hover:border-paper">
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="rounded-xl border border-line px-5 py-3 font-medium hover:border-accent">
                 GitHub ↗
               </a>
-              <a href={PROFILE.resume} target="_blank" className="rounded-xl border border-paper/25 px-5 py-3 font-medium hover:border-paper">
+              <a href={PROFILE.resume} target="_blank" className="rounded-xl border border-line px-5 py-3 font-medium hover:border-accent">
                 Résumé (PDF) ↓
               </a>
             </div>
           </div>
-          <div className="border-t border-paper/10">
-            <p className="mx-auto max-w-6xl px-4 py-6 font-mono text-[11px] opacity-50 sm:px-6">
+          <div className="border-t border-line">
+            <p className="mx-auto max-w-6xl px-4 py-6 font-mono text-[11px] text-muted sm:px-6">
               © 2026 {PROFILE.displayName} · Built with Next.js, deployed on Vercel
             </p>
           </div>

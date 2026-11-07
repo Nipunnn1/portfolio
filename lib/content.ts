@@ -6,28 +6,28 @@ export const LENSES: { id: Lens; label: string; short: string; pitch: string }[]
     label: "Software Engineer",
     short: "Engineer",
     pitch:
-      "I write the code end to end, from React screens and Node/PHP APIs to vision models and embedded C. Then I test it hard enough to trust the numbers.",
+      "I've written code across the stack: React front ends, Node/PHP APIs, vision models in Python and embedded C on an Arduino. I test my work and only report numbers I've measured.",
   },
   {
     id: "pm",
     label: "Product Manager",
     short: "PM",
     pitch:
-      "I start with the user's pain, cut the scope down to the smallest thing worth shipping, and decide what success means before I build anything.",
+      "I start with what the user is struggling with, keep the first version small, and decide how I'll measure success before I build.",
   },
   {
     id: "ba",
     label: "Business Analyst",
     short: "Analyst",
     pitch:
-      "I map how work actually happens today, find where the time goes, and turn that into requirements and automation that hold up on messy, real data.",
+      "I look at how a task is done today, find the slow or repetitive steps, and turn that into requirements or automation that work on real data.",
   },
   {
     id: "po",
     label: "Product Owner",
     short: "PO",
     pitch:
-      "I turn a vague goal into an ordered backlog with clear acceptance criteria, and I make the trade-offs out loud so the team builds the right thing first.",
+      "I break a goal into a prioritised backlog with clear acceptance criteria, and I write down the trade-offs so the team knows why things are ordered the way they are.",
   },
 ];
 
@@ -61,7 +61,7 @@ export const PROCESS: {
   {
     step: "01",
     title: "Frame",
-    body: "Who hurts, how often, and what it costs them. I write the problem in one sentence before I write any code.",
+    body: "Who has the problem, how often, and what it costs them. I try to write it in one sentence before starting.",
     artifacts: "Problem statement · stakeholder map · as-is process",
     lens: ["pm", "ba"],
   },
@@ -82,14 +82,14 @@ export const PROCESS: {
   {
     step: "04",
     title: "Test",
-    body: "I go after the edge cases: low-confidence frames, broken listings, servo drift. If a number goes on the résumé, it was measured.",
+    body: "I test the edge cases: low-confidence frames, broken listings, servo drift. The numbers on my résumé come from these tests.",
     artifacts: "Thresholds · exception paths · success-rate logs",
     lens: ["eng", "ba"],
   },
   {
     step: "05",
     title: "Explain",
-    body: "Every project gets written up for whoever reads it next, whether that's a recruiter, a judge at Technoxian or a teammate.",
+    body: "I write up each project so someone else can understand it, whether that's a teammate, a recruiter or a judge at Technoxian.",
     artifacts: "Case studies · demos · READMEs",
     lens: ["pm", "ba", "po", "eng"],
   },
@@ -166,8 +166,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lensNotes: {
       eng: "Staged workflow with explicit exception handling. Failures stay in one stage and get logged; they don't take down the whole run.",
-      pm: "The outcome I measured was time given back to the user, not the number of features. Cutting ~95% of the manual effort was the goal.",
-      ba: "This is classic BA work: map the as-is process, find the rule-based steps, design the to-be process, and add data-quality checks so the report can be trusted.",
+      pm: "I measured success by how much manual work it removed, not by how many features it had. It cut about 95% of the manual effort.",
+      ba: "I mapped the current process, found the rule-based steps, designed the new process, and added data checks so the report can be trusted.",
       po: "Clear acceptance criteria per stage: a valid record is stored, an invalid one is logged, and a new opening triggers an email.",
     },
   },
@@ -223,7 +223,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     lensNotes: {
       eng: "Two ML pipelines (MediaPipe pose and YOLO detection) behind a Node/Express API with a React/TS front end, each module swappable on its own.",
-      pm: "The 0–100 score was a product decision. It turns noisy joint-angle data into one signal a user can act on in the middle of a set.",
+      pm: "I chose a single 0–100 score because raw joint angles don't mean much to most users. One number is easier to act on mid-set.",
       ba: "The requirement was turned into measurable rules: confidence ≥ 0.5, angle ranges per exercise, and an explicit 'no match' state for missing nutrition data.",
       po: "Scoped as a backlog: rep counting → stage detection → form score → food detection → nutrition lookup. Each step is shippable and usable by itself.",
     },
@@ -277,20 +277,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Move from remote-operated to semi-autonomous picking",
     ],
     lensNotes: {
-      eng: "Embedded C for real-time multi-servo control on hardware with very little compute. Every byte and millisecond counts.",
-      pm: "Cost was the product. Making it remote-operated first kept the bill of materials low enough for small farms.",
+      eng: "Embedded C for controlling multiple servos in real time on an Arduino, which has very little memory and processing power.",
+      pm: "Keeping cost low was the main goal. Making it remote-operated first kept the parts cheap enough for small farms.",
       ba: "Stakeholder fit came before features: farmers need affordability and repairability more than they need autonomy on day one.",
-      po: "A deliberate V1 → V2 roadmap: mechanics and control now, vision and autonomy next, so each release reduces a different risk.",
+      po: "Planned in two stages: get the mechanics and control working first, then add vision and autonomy later.",
     },
   },
 ];
-
-export const SIDE_PROJECT = {
-  title: "ECG Signal Acquisition",
-  body: "A system that reads real-time heart rate and cardiac electrical activity using the AD8232 sensor. It's hardware, signal processing and health data in one small build.",
-  repo: "https://github.com/Nipunnn1/ECG-Sensor",
-  tags: ["AD8232", "Signal acquisition", "Embedded"],
-};
 
 export const EXPERIENCE = {
   role: "Frontend Developer Intern",
