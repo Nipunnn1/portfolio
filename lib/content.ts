@@ -58,7 +58,7 @@ export const PROFILE = {
   email: "i.nipun.kamineni@gmail.com",
   linkedin: "https://www.linkedin.com/in/nipun-kamineni-7b87aa342",
   github: "https://github.com/Nipunnn1",
-  resume: "/Kamineni_Nipun_Resume.pdf",
+  resume: "/Resume.pdf",
   school: "Vellore Institute of Technology, Chennai",
   degree: "B.Tech, Computer Science & Engineering (AI & Robotics)",
   years: "2023 – 2027",
